@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes App using localStorage</title>
+
+    <!-- Basic page styling -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f0f0f0;
+        }
+
+        textarea {
+            width: 100%;
+            height: 200px;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+            margin-right: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Page Heading -->
+    <h2>Notes App (Using localStorage)</h2>
+
+    <!-- Textarea for note input -->
+    <textarea id="notesArea" placeholder="Type your notes here..."></textarea>
+
+    <br>
+
+    <!-- Buttons for save, load, delete -->
+    <button id="saveBtn">Save Notes</button>
+    <button id="loadBtn">Load Notes</button>
+    <button id="clearBtn">Clear Notes</button>
+
+
+    <script>
+        /*
+            =============================================
+            STEP 1: LOAD SAVED NOTES AUTOMATICALLY
+            =============================================
+            When the page loads, check if "myNotes" exists 
+            in localStorage. If yes, show it in the textarea.
+        */
+        window.onload = function () {
+            let savedNotes = localStorage.getItem("myNotes");
+
+            if (savedNotes) {
+                document.getElementById("notesArea").value = savedNotes;
+            }
+        };
+
+        /*
+            =============================================
+            STEP 2: SAVE NOTES
+            =============================================
+            On clicking "Save Notes":
+            - Check if user typed something
+            - Save to localStorage
+        */
+        document.getElementById("saveBtn").addEventListener("click", function () {
+            let notes = document.getElementById("notesArea").value;
+
+            // Validation: stop if empty
+            if (notes.trim() === "") {
+                alert("Please type something before saving.");
+                return;
+            }
+
+            // Save text to localStorage
+            localStorage.setItem("myNotes", notes);
+            alert("Notes saved!");
+        });
+
+        /*
+            =============================================
+            STEP 3: LOAD NOTES MANUALLY
+            =============================================
+            On clicking "Load Notes":
+            - Fetch notes from localStorage
+            - Put them back into textarea
+        */
+        document.getElementById("loadBtn").addEventListener("click", function () {
+            let savedNotes = localStorage.getItem("myNotes");
+
+            if (!savedNotes) {
+                alert("No notes found!");
+                return;
+            }
+
+            document.getElementById("notesArea").value = savedNotes;
+        });
+
+        /*
+            =============================================
+            STEP 4: CLEAR NOTES
+            =============================================
+            On clicking "Clear Notes":
+            - Remove notes from localStorage
+            - Clear textarea
+        */
+        document.getElementById("clearBtn").addEventListener("click", function () {
+            localStorage.removeItem("myNotes");
+            document.getElementById("notesArea").value = "";
+            alert("Notes cleared!");
+        });
+
+    </script>
+
+</body>
+</html>
